@@ -1,0 +1,74 @@
+# Content Provenance: REGINALD
+
+Publishes the pages of a TYPO3 site that carry a
+[Content Provenance](https://cms-provenance.org) record as a publisher manifest
+for the [REGINALD](https://reginald.allabout.network/) registry, at
+`/.well-known/mx-cogs.json`, and registers the site with the registry from the
+command line.
+
+Sub-extension of [`provenance`](https://github.com/dkd-dobberkau/typo3-provenance).
+The core extension stays free of any MX or REGINALD dependency.
+
+> **Status: draft, TYPO3 14 only.** Not released, not for production.
+
+## Why the manifest links back to provenance records
+
+REGINALD resolves COG names to URLs on the publisher's site. Its own
+attestations are not in use yet (0 of 98 entries were signed on 2026-11-30).
+The manifest therefore carries two members REGINALD's own plugins do not emit:
+
+- `content_provenance`: the site's audit endpoint
+  (`/.well-known/content-provenance`), where signed records are listed;
+- `document_uri` per COG: the `@id` of the page's provenance record.
+
+A consumer can follow either to the site-held signature instead of trusting the
+registry.
+
+## Requirements
+
+- TYPO3 14, PHP 8.2 or later
+- `cms-provenance/provenance` 0.1
+
+## Setup
+
+1. `composer require cms-provenance/provenance-reginald` (once released)
+2. Add the site set **Content Provenance: REGINALD publisher manifest**
+   (`cms-provenance/provenance-reginald`) to the site.
+3. Set the site settings in category *Content Provenance → REGINALD publisher manifest*:
+
+| Setting | Meaning |
+| --- | --- |
+| `provenance.reginald.namespace` | Your registry namespace: `a-z`, `0-9`, words joined by single dashes. Empty or invalid: no manifest, the path is left to TYPO3 (404). |
+| `provenance.reginald.publisherName` | Organisation name. Default: site identifier. |
+| `provenance.reginald.contact` | **Published** contact address. Default: empty, omitted. |
+
+The manifest lists public standard pages in the default language (as the core
+extension defines "public") that carry a visible provenance record.
+
+## Manifest format
+
+REGINALD documents no schema; the schema URL its plugins cite returns 404. The
+members follow the official WordPress plugin "MX Cogify"
+(`includes/class-reginald-client.php`). Differences:
+
+- no `content_hash`: the meaningful hash is the signed `contentHash` of the
+  provenance record, which the audit endpoint lists;
+- `content_provenance` and `document_uri` as above.
+
+## Open questions to the registry operator
+
+Asked before building the registration command; answers go here.
+
+1. Does the registry keep unknown manifest members or drop them?
+2. Is the manifest format above current?
+
+## llms.txt
+
+Out of scope. Use a dedicated extension.
+
+## Development
+
+```bash
+composer install
+composer test
+```

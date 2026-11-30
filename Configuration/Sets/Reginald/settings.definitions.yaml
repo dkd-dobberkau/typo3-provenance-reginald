@@ -1,0 +1,26 @@
+categories:
+  provenance:
+    label: 'Content Provenance'
+  provenance.reginald:
+    label: 'REGINALD publisher manifest'
+    parent: provenance
+
+settings:
+  provenance.reginald.namespace:
+    label: 'Namespace'
+    description: 'Your namespace in the REGINALD registry: lowercase letters and digits, words joined by single dashes, for example "example-org". Left empty, /.well-known/mx-cogs.json is not served.'
+    category: provenance.reginald
+    type: string
+    default: ''
+  provenance.reginald.publisherName:
+    label: 'Publisher name'
+    description: 'Organisation named in the manifest. Left empty, the site identifier is used.'
+    category: provenance.reginald
+    type: string
+    default: ''
+  provenance.reginald.contact:
+    label: 'Contact e-mail address'
+    description: 'Published in the manifest for everyone to read. Leave empty unless you use a role address for this.'
+    category: provenance.reginald
+    type: string
+    default: ''

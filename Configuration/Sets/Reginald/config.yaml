@@ -1,0 +1,4 @@
+name: cms-provenance/provenance-reginald
+label: 'Content Provenance: REGINALD publisher manifest'
+dependencies:
+  - cms-provenance/provenance
