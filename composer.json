@@ -1,0 +1,70 @@
+{
+    "name": "cms-provenance/provenance-reginald",
+    "type": "typo3-cms-extension",
+    "description": "Publish pages with a Content Provenance record as a REGINALD publisher manifest at /.well-known/mx-cogs.json and register the site with the registry.",
+    "license": "GPL-2.0-or-later",
+    "homepage": "https://cms-provenance.org",
+    "keywords": ["TYPO3", "extension", "provenance", "content-provenance", "mx", "reginald"],
+    "support": {
+        "issues": "https://github.com/dkd-dobberkau/typo3-provenance-reginald/issues",
+        "source": "https://github.com/dkd-dobberkau/typo3-provenance-reginald"
+    },
+    "require": {
+        "php": "^8.2",
+        "cms-provenance/provenance": "^0.1@dev",
+        "typo3/cms-core": "^14.0",
+        "typo3/cms-frontend": "^14.0"
+    },
+    "require-dev": {
+        "typo3/cms-fluid": "^14.0",
+        "typo3/testing-framework": "^9.7"
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true,
+    "repositories": [
+        {
+            "type": "vcs",
+            "url": "https://github.com/dkd-dobberkau/typo3-provenance"
+        }
+    ],
+    "autoload": {
+        "psr-4": {
+            "CmsProvenance\\ProvenanceReginald\\": "Classes/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "CmsProvenance\\ProvenanceReginald\\Tests\\": "Tests/"
+        }
+    },
+    "config": {
+        "vendor-dir": ".Build/vendor",
+        "bin-dir": ".Build/bin",
+        "sort-packages": true,
+        "allow-plugins": {
+            "typo3/class-alias-loader": true,
+            "typo3/cms-composer-installers": true
+        }
+    },
+    "extra": {
+        "typo3/cms": {
+            "extension-key": "provenance_reginald",
+            "version": "0.0.0",
+            "Package": {
+                "providesPackages": {}
+            },
+            "web-dir": ".Build/public"
+        },
+        "branch-alias": {
+            "dev-main": "0.1.x-dev"
+        }
+    },
+    "scripts": {
+        "test:unit": "phpunit -c Build/phpunit/UnitTests.xml",
+        "test:functional": "phpunit -c Build/phpunit/FunctionalTests.xml",
+        "test": [
+            "@test:unit",
+            "@test:functional"
+        ]
+    }
+}
