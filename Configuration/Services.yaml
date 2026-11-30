@@ -1,0 +1,15 @@
+services:
+  _defaults:
+    autowire: true
+    autoconfigure: true
+    public: false
+
+  CmsProvenance\ProvenanceReginald\:
+    resource: '../Classes/*'
+    exclude:
+      - '../Classes/Manifest/Cog.php'
+      - '../Classes/Manifest/Publisher.php'
+
+  # Fetched from the container by functional tests
+  CmsProvenance\ProvenanceReginald\Manifest\CogCollector:
+    public: true
