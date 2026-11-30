@@ -62,9 +62,28 @@ Asked before building the registration command; answers go here.
 1. Does the registry keep unknown manifest members or drop them?
 2. Is the manifest format above current?
 
+## Registering with the registry
+
+Registration needs a paid REGINALD subscription (`POST /api/v1/subscribe`,
+Stripe checkout), which issues an API token (`reg_` + 64 hex characters).
+The token is read from the environment only:
+
+```bash
+export REGINALD_API_TOKEN=reg_…
+vendor/bin/typo3 provenance:reginald:register main   # checks the manifest is reachable, then registers
+vendor/bin/typo3 provenance:reginald:status
+```
+
+The token is never stored, logged or printed; error messages redact it.
+
 ## llms.txt
 
-Out of scope. Use a dedicated extension.
+Out of scope. A read-only security review on 2026-11-30 ranked
+[`web-vision/ai-llms-txt`](https://packagist.org/packages/web-vision/ai-llms-txt)
+first for TYPO3 14: frontend restrictions, `no_index` respected, cache key
+includes frontend groups. Watch out: its Markdown output renders content
+elements from every `colPos`, including columns the backend layout does not
+show.
 
 ## Development
 

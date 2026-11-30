@@ -13,3 +13,9 @@ services:
   # Fetched from the container by functional tests
   CmsProvenance\ProvenanceReginald\Manifest\CogCollector:
     public: true
+
+  CmsProvenance\ProvenanceReginald\Command\RegisterCommand:
+    public: true
+
+  CmsProvenance\ProvenanceReginald\Command\StatusCommand:
+    public: true
