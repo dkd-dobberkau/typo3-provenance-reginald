@@ -6,8 +6,10 @@ namespace CmsProvenance\ProvenanceReginald\Tests\Functional\Http;
 
 use PHPUnit\Framework\Attributes\Test;
 use Psr\Http\Message\ResponseInterface;
+use TYPO3\CMS\Core\Cache\Backend\Typo3DatabaseBackend;
 use TYPO3\CMS\Core\Cache\CacheManager;
 use TYPO3\CMS\Core\Configuration\SiteWriter;
+use TYPO3\CMS\Core\Database\ConnectionPool;
 use TYPO3\TestingFramework\Core\Functional\Framework\Frontend\InternalRequest;
 use TYPO3\TestingFramework\Core\Functional\FunctionalTestCase;
 
@@ -15,9 +17,16 @@ final class ManifestMiddlewareTest extends FunctionalTestCase
 {
     private const SET = 'cms-provenance/provenance-reginald';
 
+    protected array $coreExtensionsToLoad = ['seo'];
+
     protected array $testExtensionsToLoad = [
         'cms-provenance/provenance',
         'cms-provenance/provenance-reginald',
+    ];
+
+    // The testing framework turns the "hash" cache off; the manifest lives there.
+    protected array $configurationToUseInTestInstance = [
+        'SYS' => ['caching' => ['cacheConfigurations' => ['hash' => ['backend' => Typo3DatabaseBackend::class]]]],
     ];
 
     protected function setUp(): void
@@ -44,8 +53,21 @@ final class ManifestMiddlewareTest extends FunctionalTestCase
         self::assertSame('public, max-age=3600', $response->getHeaderLine('Cache-Control'));
         self::assertSame(['namespace' => 'example', 'name' => 'Example Ltd', 'domain' => 'example.org'], $manifest['publisher']);
         self::assertSame('https://example.org/.well-known/content-provenance', $manifest['content_provenance']);
-        self::assertSame(['visible', 'a-b-c', 'a-b-c-2'], array_column($manifest['cogs'], 'name'));
+        self::assertSame(['visible', 'a-b-c', 'a-b-c-8'], array_column($manifest['cogs'], 'name'));
         self::assertMatchesRegularExpression('/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d[+-]\d\d:\d\d$/', $manifest['generated']);
+    }
+
+    #[Test]
+    public function manifestIsCachedUntilAListedPageChanges(): void
+    {
+        $url = 'https://example.org/.well-known/mx-cogs.json';
+        self::assertSame('D', $this->json($this->request($url))['cogs'][0]['description']);
+
+        $this->get(ConnectionPool::class)->getConnectionForTable('pages')->update('pages', ['description' => 'Changed'], ['uid' => 2]);
+        self::assertSame('D', $this->json($this->request($url))['cogs'][0]['description']);
+
+        $this->get(CacheManager::class)->flushCachesInGroupByTags('pages', ['pageId_2']);
+        self::assertSame('Changed', $this->json($this->request($url))['cogs'][0]['description']);
     }
 
     #[Test]

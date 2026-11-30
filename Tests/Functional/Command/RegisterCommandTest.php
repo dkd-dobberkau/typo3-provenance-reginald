@@ -13,6 +13,8 @@ use TYPO3\TestingFramework\Core\Functional\FunctionalTestCase;
 
 final class RegisterCommandTest extends FunctionalTestCase
 {
+    protected array $coreExtensionsToLoad = ['seo'];
+
     protected array $testExtensionsToLoad = [
         'cms-provenance/provenance',
         'cms-provenance/provenance-reginald',

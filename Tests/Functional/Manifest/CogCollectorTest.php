@@ -16,6 +16,8 @@ final class CogCollectorTest extends FunctionalTestCase
 {
     private const NOW = 1796000000;
 
+    protected array $coreExtensionsToLoad = ['seo'];
+
     protected array $testExtensionsToLoad = [
         'cms-provenance/provenance',
         'cms-provenance/provenance-reginald',
@@ -63,11 +65,24 @@ final class CogCollectorTest extends FunctionalTestCase
     }
 
     #[Test]
+    public function leavesOutPagesOfNestedSites(): void
+    {
+        $this->importCSVDataSet(__DIR__ . '/../Fixtures/NestedSite.csv');
+        $this->get(SiteWriter::class)->createNewBasicSite('nested', 30, 'https://nested.example/');
+
+        $uris = array_map(static fn(Cog $cog): string => $cog->documentUri, $this->collect());
+
+        self::assertNotContains('urn:uuid:00000000-0000-4000-8000-000000000030', $uris);
+        self::assertNotContains('urn:uuid:00000000-0000-4000-8000-000000000031', $uris);
+        self::assertCount(3, $uris);
+    }
+
+    #[Test]
     public function namesAreUnique(): void
     {
         $cogs = $this->collect();
 
-        self::assertSame(['a-b-c', 'a-b-c-2'], [$cogs[1]->name, $cogs[2]->name]);
+        self::assertSame(['a-b-c', 'a-b-c-8'], [$cogs[1]->name, $cogs[2]->name]);
     }
 
     /**

@@ -14,6 +14,7 @@ final readonly class Cog
      * @param list<string> $tags
      * @param string|null $modified calendar date (Y-m-d) of the last substantive revision
      * @param string $documentUri the provenance record's @id, linking the COG to its record
+     * @param int $pageUid not published; used for cache tags
      */
     public function __construct(
         public string $name,
@@ -22,5 +23,6 @@ final readonly class Cog
         public array $tags,
         public ?string $modified,
         public string $documentUri,
+        public int $pageUid = 0,
     ) {}
 }

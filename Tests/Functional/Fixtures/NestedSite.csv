@@ -1,0 +1,8 @@
+"pages"
+,"uid","pid","title","slug","doktype","is_siteroot","provenance_document_uid"
+,30,1,"Nested root","/",1,1,30
+,31,30,"Nested page","/nested-page",1,0,31
+"tx_provenance_document"
+,"uid","pid","hidden","document_uri","first_published_at","last_substantive_revision_at","last_maintained_at","authors"
+,30,30,0,"urn:uuid:00000000-0000-4000-8000-000000000030",1778749200,0,0,""
+,31,31,0,"urn:uuid:00000000-0000-4000-8000-000000000031",1778749200,0,0,""

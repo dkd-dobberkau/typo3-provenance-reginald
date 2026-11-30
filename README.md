@@ -43,7 +43,16 @@ registry.
 | `provenance.reginald.contact` | **Published** contact address. Default: empty, omitted. |
 
 The manifest lists public standard pages in the default language (as the core
-extension defines "public") that carry a visible provenance record.
+extension defines "public") that carry a visible provenance record. Left out:
+pages marked "no_index" (EXT:seo) and pages of other sites nested in the tree.
+
+COG names come from the page slug (`/about/team` → `about-team`). When two
+slugs flatten to the same name, the page with the lowest uid keeps it and the
+others get their uid appended (`a-b-c-8`). Changing a slug changes the name.
+
+The manifest is cached for an hour in the `hash` cache and flushed when a
+listed page or the root page is edited; start and end times take effect within
+the hour.
 
 ## Manifest format
 
@@ -75,6 +84,9 @@ vendor/bin/typo3 provenance:reginald:status
 ```
 
 The token is never stored, logged or printed; error messages redact it.
+
+The registration request follows the official WordPress plugin. Nobody has
+run it against the live registry yet, so treat the API contract as unverified.
 
 ## llms.txt
 

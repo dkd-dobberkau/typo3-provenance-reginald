@@ -1,16 +1,17 @@
 "pages"
-,"uid","pid","title","slug","doktype","is_siteroot","hidden","fe_group","starttime","endtime","provenance_document_uid","abstract","description","keywords"
-,1,0,"Root","/",1,1,0,"",0,0,0,"","",""
-,2,1,"Visible with record","/visible",1,0,0,"",0,0,2,"","D","x, y,,x"
-,3,1,"Visible without record","/no-record",1,0,0,"",0,0,0,"","",""
-,4,1,"Hidden","/hidden",1,0,1,"",0,0,4,"","",""
-,5,1,"Members only","/members",1,0,0,"1",0,0,5,"","",""
-,6,1,"Expired","/expired",1,0,0,"",0,1700000000,6,"","",""
-,7,1,"Flattens like 8","/a/b-c",1,0,0,"",0,0,7,"A","D7",""
-,8,1,"Flattens like 7","/a-b/c",1,0,0,"",0,0,8,"","",""
-,9,4,"Below hidden","/hidden/child",1,0,0,"",0,0,9,"","",""
-,10,1,"Folder","/folder",254,0,0,"",0,0,10,"","",""
-,11,1,"Hidden record","/hidden-record",1,0,0,"",0,0,11,"","",""
+,"uid","pid","title","slug","doktype","is_siteroot","hidden","fe_group","starttime","endtime","provenance_document_uid","abstract","description","keywords","no_index"
+,1,0,"Root","/",1,1,0,"",0,0,0,"","","",0
+,2,1,"Visible with record","/visible",1,0,0,"",0,0,2,"","D","x, y,,x",0
+,3,1,"Visible without record","/no-record",1,0,0,"",0,0,0,"","","",0
+,4,1,"Hidden","/hidden",1,0,1,"",0,0,4,"","","",0
+,5,1,"Members only","/members",1,0,0,"1",0,0,5,"","","",0
+,6,1,"Expired","/expired",1,0,0,"",0,1700000000,6,"","","",0
+,7,1,"Flattens like 8","/a/b-c",1,0,0,"",0,0,7,"A","D7","",0
+,8,1,"Flattens like 7","/a-b/c",1,0,0,"",0,0,8,"","","",0
+,9,4,"Below hidden","/hidden/child",1,0,0,"",0,0,9,"","","",0
+,10,1,"Folder","/folder",254,0,0,"",0,0,10,"","","",0
+,11,1,"Hidden record","/hidden-record",1,0,0,"",0,0,11,"","","",0
+,12,1,"Not indexable","/not-indexable",1,0,0,"",0,0,12,"","","",1
 "tx_provenance_document"
 ,"uid","pid","hidden","document_uri","first_published_at","last_substantive_revision_at","last_maintained_at","authors"
 ,2,2,0,"urn:uuid:00000000-0000-4000-8000-000000000002",1778749200,1778752800,0,""
@@ -22,3 +23,4 @@
 ,9,9,0,"urn:uuid:00000000-0000-4000-8000-000000000009",1778749200,0,0,""
 ,10,10,0,"urn:uuid:00000000-0000-4000-8000-000000000010",1778749200,0,0,""
 ,11,11,1,"urn:uuid:00000000-0000-4000-8000-000000000011",1778749200,0,0,""
+,12,12,0,"urn:uuid:00000000-0000-4000-8000-000000000012",1778749200,0,0,""
