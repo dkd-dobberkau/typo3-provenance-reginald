@@ -1,0 +1,6 @@
+"pages"
+,"uid","pid","title","slug","doktype","is_siteroot","provenance_document_uid"
+,40,0,"Hostless root","/",1,1,40
+"tx_provenance_document"
+,"uid","pid","hidden","document_uri","first_published_at","last_substantive_revision_at","last_maintained_at","authors"
+,40,40,0,"urn:uuid:00000000-0000-4000-8000-000000000040",1778749200,0,0,""

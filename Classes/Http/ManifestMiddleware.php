@@ -49,7 +49,7 @@ final readonly class ManifestMiddleware implements MiddlewareInterface
         if ($request->getUri()->getPath() !== self::PATH || !$site instanceof Site) {
             return $handler->handle($request);
         }
-        $publisher = $this->publisherSettings->fromSite($site, $request);
+        $publisher = $this->publisherSettings->fromSite($site);
         if ($publisher === null) {
             return $handler->handle($request);
         }

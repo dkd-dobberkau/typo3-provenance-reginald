@@ -39,6 +39,8 @@ registry.
 | Setting | Meaning |
 | --- | --- |
 | `provenance.reginald.namespace` | Your registry namespace: `a-z`, `0-9`, words joined by single dashes. Empty or invalid: no manifest, the path is left to TYPO3 (404). |
+
+The site base must be an absolute URL (`https://example.org/`). With a base such as `/`, the request's Host header would name the publisher, so no manifest is served.
 | `provenance.reginald.publisherName` | Organisation name. Default: site identifier. |
 | `provenance.reginald.contact` | **Published** contact address. Default: empty, omitted. |
 

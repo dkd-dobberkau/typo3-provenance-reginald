@@ -112,6 +112,20 @@ final class ManifestMiddlewareTest extends FunctionalTestCase
     }
 
     #[Test]
+    public function siteWithoutHostInItsBaseHasNoManifest(): void
+    {
+        $this->importCSVDataSet(__DIR__ . '/../Fixtures/HostlessSite.csv');
+        $this->get(SiteWriter::class)->createNewBasicSite('hostless', 40, '/', [self::SET]);
+        $this->setSettings('hostless', ['namespace' => 'hostless']);
+
+        // Any Host header reaches a base without host; it must not name the publisher.
+        $response = $this->request('https://attacker.test/.well-known/mx-cogs.json');
+
+        self::assertSame(404, $response->getStatusCode());
+        self::assertStringNotContainsString('attacker.test', (string)$response->getBody());
+    }
+
+    #[Test]
     public function publisherNameFallsBackToSiteIdentifier(): void
     {
         $this->setSettings('second', ['namespace' => 'second']);

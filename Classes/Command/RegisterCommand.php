@@ -17,7 +17,6 @@ use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Console\Style\SymfonyStyle;
 use TYPO3\CMS\Core\Exception\SiteNotFoundException;
 use TYPO3\CMS\Core\Http\RequestFactory;
-use TYPO3\CMS\Core\Http\ServerRequest;
 use TYPO3\CMS\Core\Site\SiteFinder;
 
 #[AsCommand(
@@ -62,7 +61,7 @@ final class RegisterCommand extends Command
             $io->error('Site "' . $identifier . '" needs an absolute base URL to be registered.');
             return Command::FAILURE;
         }
-        $publisher = $this->publisherSettings->fromSite($site, new ServerRequest($base));
+        $publisher = $this->publisherSettings->fromSite($site);
         if ($publisher === null) {
             $io->error('Set a valid provenance.reginald.namespace for site "' . $identifier . '".');
             return Command::FAILURE;

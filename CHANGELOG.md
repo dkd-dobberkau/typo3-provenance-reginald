@@ -24,3 +24,5 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Text from the registry (error messages, listing URL, status) is printed
   without control characters and with console formatter tags escaped, so a
   registry answer cannot send terminal escape sequences.
+- Sites whose base names no host (for example `/`) get no manifest; the
+  request's Host header no longer decides the publisher domain and the URLs.
