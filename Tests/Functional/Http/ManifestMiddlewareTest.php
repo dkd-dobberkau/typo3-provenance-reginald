@@ -11,6 +11,7 @@ use TYPO3\CMS\Core\Cache\CacheManager;
 use TYPO3\CMS\Core\Configuration\SiteWriter;
 use TYPO3\CMS\Core\Database\ConnectionPool;
 use TYPO3\TestingFramework\Core\Functional\Framework\Frontend\InternalRequest;
+use TYPO3\TestingFramework\Core\Functional\Framework\Frontend\InternalRequestContext;
 use TYPO3\TestingFramework\Core\Functional\FunctionalTestCase;
 
 final class ManifestMiddlewareTest extends FunctionalTestCase
@@ -68,6 +69,23 @@ final class ManifestMiddlewareTest extends FunctionalTestCase
 
         $this->get(CacheManager::class)->flushCachesInGroupByTags('pages', ['pageId_2']);
         self::assertSame('Changed', $this->json($this->request($url))['cogs'][0]['description']);
+    }
+
+    #[Test]
+    public function previewWithSimulatedTimeDoesNotPublishScheduledPages(): void
+    {
+        $this->importCSVDataSet(__DIR__ . '/../Fixtures/ScheduledPage.csv');
+        $embargoed = 'urn:uuid:00000000-0000-4000-8000-000000000013';
+
+        $preview = $this->executeFrontendSubRequest(
+            new InternalRequest('https://example.org/.well-known/mx-cogs.json?ADMCMD_simTime=2100000000'),
+            (new InternalRequestContext())->withBackendUserId(1)
+        );
+        self::assertNotContains($embargoed, array_column($this->json($preview)['cogs'], 'document_uri'));
+
+        // nor through the cache, for everyone else
+        $anonymous = $this->request('https://example.org/.well-known/mx-cogs.json');
+        self::assertNotContains($embargoed, array_column($this->json($anonymous)['cogs'], 'document_uri'));
     }
 
     #[Test]

@@ -77,13 +77,13 @@ final class RegisterCommand extends Command
         try {
             $answer = $this->client->register($publisher, $manifestUrl, $token);
         } catch (RegistryError $error) {
-            $io->error($error->getMessage());
+            $io->error(ConsoleText::withoutControls($error->getMessage()));
             return Command::FAILURE;
         }
 
         $io->success('Registered namespace "' . $publisher->namespace . '" with manifest ' . $manifestUrl . '.');
         if (is_string($answer['listing_url'] ?? null)) {
-            $io->writeln('Listing: ' . $answer['listing_url']);
+            $io->writeln('Listing: ' . ConsoleText::safe($answer['listing_url']));
         }
 
         return Command::SUCCESS;

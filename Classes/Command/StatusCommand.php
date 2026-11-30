@@ -36,10 +36,14 @@ final class StatusCommand extends Command
         try {
             $status = $this->client->status($token);
         } catch (RegistryError $error) {
-            $io->error($error->getMessage());
+            $io->error(ConsoleText::withoutControls($error->getMessage()));
             return Command::FAILURE;
         }
-        $output->writeln(json_encode($status, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) ?: '{}');
+        // Line breaks of the pretty print are kept; control characters inside values are removed.
+        $json = json_encode($status, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) ?: '{}';
+        foreach (explode("\n", $json) as $line) {
+            $output->writeln(ConsoleText::safe($line));
+        }
 
         return Command::SUCCESS;
     }
